@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "commonName": "Eastern Diamondback Rattlesnake",
+    "scientificName": "Crotalus adamanteus",
+    "family": "Viperidae",
+    "venomous": true,
+    "summary": "The largest rattlesnake species and one of the heaviest venomous snakes in the Americas.",
+    "details": "Native to the southeastern United States, the Eastern Diamondback Rattlesnake inhabits dry pine flatwoods, coastal scrub, and sandhills. It is an ambush predator that relies on heat-sensing pits to locate small mammals like rabbits and squirrels."
+  },
+  {
+    "id": "2",
+    "commonName": "Corn Snake",
+    "scientificName": "Pantherophis guttatus",
+    "family": "Colubridae",
+    "venomous": false,
+    "summary": "Though superficially resembling the venomous copperhead, the corn snake lacks functional venom and is harmless to humans.",
+    "details": "As an adult the corn snake may have a total length of 61-182 cm (2.0-6.0 ft). In the wild, it usually lives around ten to fifteen years, but in captivity can live to an age of 23 years or more. The natural corn snake is usually orange or brown bodied with large red blotches outlined in black down their backs. The belly has distinctive rows of alternating black and white marks. This black and white checker pattern is similar to Indian corn (maize) which is where the name corn snake may have come from. The corn snake can be distinguished from a copperhead by the corn snake's brighter colors, slender build, slim head, round pupils, and lack of heat-sensing pits."
+  },
+  {
+    "id": "3",
+    "commonName": "Copperhead",
+    "scientificName": "Agkistrodon contortrix",
+    "family": "Viperidae",
+    "venomous": true,
+    "summary": "A widespread North American pit viper known for its coppery-red head and hourglass crossbands.",
+    "details": "Copperheads are found across eastern and central North America. Their camouflage blends seamlessly into fallen leaves on the forest floor. While their venom is rarely fatal to healthy adults, bites require immediate medical attention."
+  }
+]
+
