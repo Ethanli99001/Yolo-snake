@@ -1,9 +1,11 @@
 
+
 // Imports
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Image,
   StyleSheet,
   Text,
@@ -16,6 +18,7 @@ import {
   type Detection,
 } from "../../utils/yolo";
 
+import { ScanManager } from "../../utils/ScanManager";
 
 // Default Function
 export default function CameraScreen() {
@@ -59,6 +62,40 @@ export default function CameraScreen() {
       setLoading(false);
     }
   }
+
+  // Save identified snake to Gallery
+async function saveCurrentScan() {
+  if (!photoUri || detections.length === 0) {
+    return;
+  }
+
+  // Get the detection with the highest confidence
+  const bestDetection = detections.reduce(
+    (best, current) =>
+      current.confidence > best.confidence
+        ? current
+        : best
+  );
+
+  try {
+    await ScanManager.saveScan(
+      photoUri,
+      bestDetection.label,
+      bestDetection.confidence,
+      null
+    );
+
+    Alert.alert(
+      "Scan Saved",
+      "The scan has been saved to your Gallery."
+    );
+  } catch (error) {
+    Alert.alert(
+      "Save Failed",
+      "Unable to save the scan."
+    );
+  }
+}
 
   // Retake Photo Function
   function retakePhoto() {
@@ -165,16 +202,27 @@ export default function CameraScreen() {
             <>
               <Text style={styles.heading}>Detection results</Text>
 
-              {detections.slice(0, 5).map((item, index) => (
-                <Text
-                  key={`${item.classId}-${index}`}
-                  style={styles.resultText}
-                >
-                  {item.label}: {(item.confidence * 100).toFixed(1)}%
-                </Text>
-              ))}
-            </>
-          )}
+    {detections.slice(0, 5).map((item, index) => (
+      <Text
+        key={`${item.classId}-${index}`}
+        style={styles.resultText}
+      >
+        {item.label}: {(item.confidence * 100).toFixed(1)}%
+      </Text>
+    ))}
+
+    {/*Save Scan Button */}
+    <TouchableOpacity
+      style={styles.saveButton}
+      onPress={saveCurrentScan}
+    >
+      <Text style={styles.buttonText}>
+        Save Scan
+      </Text>
+    </TouchableOpacity>
+
+  </>
+)}
         </View>
       )}
     </View>
@@ -266,4 +314,11 @@ const styles = StyleSheet.create({
     color: "#fbfcfc",
     fontSize: 18,
   },
+  saveButton: {
+  backgroundColor: "#1B3028",
+  borderRadius: 8,
+  padding: 14,
+  alignItems: "center",
+  marginTop: 12,
+},
 });
