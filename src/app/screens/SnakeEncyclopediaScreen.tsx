@@ -14,11 +14,22 @@ import {
 // Adjust path if your screen is nested in a subfolder (e.g., '../data/snakeData.json')
 import snakeData from '../../../data/snakeData.json';
 
+// Map your JSON imageKeys to local offline image files
+// Adjust './assets/snakes/...' if this screen lives inside a subfolder
+const snakeImages = {
+  timberRat: require('../../../assets/snakes/timberRat.jpg'),
+  easternRat: require('../../../assets/snakes/easternRat.jpg'),
+  copperhead: require('../../../assets/snakes/copperhead.jpg'),
+  cottonmouth: require('../../../assets/snakes/cottonmouth.jpg'),
+  pigmyRat: require('../../../assets/snakes/pigmyRat.jpg'),
+  coral: require('../../../assets/snakes/coral.jpg'),
+};
+
 export default function SnakeEncyclopediaScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSnake, setSelectedSnake] = useState(null);
 
-  // Filter by common name, scientific name, family, or "venomous"
+  // Filter by common name, scientific name, family, or venom status
   const filteredSnakes = snakeData.filter((snake) => {
     const query = searchQuery.toLowerCase().trim();
     if (!query) return true;
@@ -53,18 +64,28 @@ export default function SnakeEncyclopediaScreen() {
       onPress={() => setSelectedSnake(item)}
       activeOpacity={0.7}
     >
-      {/* Top Row: Family & Venom Tag */}
-      <View style={styles.badgeRow}>
-        <Text style={styles.familyText}>{item.family}</Text>
-        {renderVenomBadge(item.venomous)}
+      {/* Offline Thumbnail Image */}
+      {item.imageKey && snakeImages[item.imageKey] && (
+        <Image
+          source={snakeImages[item.imageKey]}
+          style={styles.cardThumbnail}
+          resizeMode="cover"
+        />
+      )}
+
+      {/* Text Content Container */}
+      <View style={styles.cardBody}>
+        <View style={styles.badgeRow}>
+          <Text style={styles.familyText}>{item.family}</Text>
+          {renderVenomBadge(item.venomous)}
+        </View>
+
+        <Text style={styles.cardTitle}>{item.commonName}</Text>
+        <Text style={styles.scientificName}>{item.scientificName}</Text>
+        <Text style={styles.cardSummary} numberOfLines={2}>
+          {item.summary}
+        </Text>
       </View>
-
-      {/* Common & Scientific Names */}
-      <Text style={styles.cardTitle}>{item.commonName}</Text>
-      <Text style={styles.scientificName}>{item.scientificName}</Text>
-
-      {/* Short Summary */}
-      <Text style={styles.cardSummary}>{item.summary}</Text>
     </TouchableOpacity>
   );
 
@@ -110,6 +131,15 @@ export default function SnakeEncyclopediaScreen() {
             </View>
 
             <ScrollView contentContainerStyle={styles.modalContent}>
+              {/* Offline Full-Width Detail Photo */}
+              {selectedSnake.imageKey && snakeImages[selectedSnake.imageKey] && (
+                <Image
+                  source={snakeImages[selectedSnake.imageKey]}
+                  style={styles.modalImage}
+                  resizeMode="cover"
+                />
+              )}
+
               <View style={styles.badgeRow}>
                 <Text style={styles.familyText}>
                   Family: {selectedSnake.family}
@@ -162,8 +192,9 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   card: {
+    flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    padding: 16,
+    padding: 12,
     borderRadius: 12,
     marginBottom: 12,
     shadowColor: '#000',
@@ -172,14 +203,25 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 2,
   },
+  cardThumbnail: {
+    width: 90,
+    height: 90,
+    borderRadius: 10,
+    backgroundColor: '#E5E7EB',
+    marginRight: 12,
+  },
+  cardBody: {
+    flex: 1,
+    justifyContent: 'center',
+  },
   badgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: 6,
   },
   familyText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '700',
     color: '#6B7280',
     textTransform: 'uppercase',
@@ -187,43 +229,43 @@ const styles = StyleSheet.create({
   },
   venomBadge: {
     backgroundColor: '#FCE8D8',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderRadius: 6,
   },
   venomBadgeText: {
     color: '#5C3419',
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
   nonVenomBadge: {
     backgroundColor: '#E6F4EA',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderRadius: 6,
   },
   nonVenomBadgeText: {
     color: '#1E6F3D',
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
   cardTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#111827',
   },
   scientificName: {
-    fontSize: 14,
+    fontSize: 13,
     fontStyle: 'italic',
     color: '#4B5563',
-    marginBottom: 8,
+    marginBottom: 4,
   },
   cardSummary: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#374151',
-    lineHeight: 20,
+    lineHeight: 18,
   },
   emptyText: {
     textAlign: 'center',
@@ -249,8 +291,15 @@ const styles = StyleSheet.create({
   modalContent: {
     padding: 20,
   },
+  modalImage: {
+    width: '100%',
+    height: 220,
+    borderRadius: 12,
+    backgroundColor: '#E5E7EB',
+    marginBottom: 16,
+  },
   modalTitle: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: 'bold',
     color: '#111827',
     marginBottom: 4,
