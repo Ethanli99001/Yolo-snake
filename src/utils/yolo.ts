@@ -1,9 +1,10 @@
-// Imports
-import * as ort from "onnxruntime-react-native";
+
+ // Imports
 import { Asset } from "expo-asset";
-import * as ImageManipulator from "expo-image-manipulator";
 import * as FileSystem from "expo-file-system/legacy";
+import * as ImageManipulator from "expo-image-manipulator";
 import jpeg from "jpeg-js";
+import * as ort from "onnxruntime-react-native";
 
 // Labels
 const LABELS = [
@@ -14,6 +15,16 @@ const LABELS = [
   "Micrurus_Fulvius",
   "Sistrurus_Miliarius",
 ];
+
+// Determine predicted venomous status
+export function getVenomousStatus(
+  label: string,
+  confidence: number
+): boolean | null {
+  if (confidence < 0.25) return null;
+
+  return LABELS.includes(label) ? true : null;
+}
 
 // Image Size
 const INPUT_SIZE = 640;

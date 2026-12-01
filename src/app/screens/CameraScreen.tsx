@@ -1,7 +1,8 @@
 
-
 // Imports
 import { CameraView, useCameraPermissions } from "expo-camera";
+import * as ImageManipulator from "expo-image-manipulator";
+import * as ImagePicker from "expo-image-picker";
 import { useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -15,6 +16,7 @@ import {
 
 import {
   detectObjects,
+  getVenomousStatus,
   type Detection,
 } from "../../utils/yolo";
 
@@ -33,6 +35,9 @@ export default function CameraScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
   // Photo Function
   async function takePhoto() {
     if (!camera.current || loading) return;
@@ -40,6 +45,7 @@ export default function CameraScreen() {
     setLoading(true);
     setError(null);
     setDetections([]);
+    setSaved(false);
 
     try {
       const photo = await camera.current.takePictureAsync({
@@ -63,11 +69,64 @@ export default function CameraScreen() {
     }
   }
 
+// Select an image from the phone's gallery
+async function pickImage() {
+  if (loading || saving) return;
+
+  try {
+    // Open the phone's image gallery
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: false,
+      quality: 0.9,
+      allowsMultipleSelection: false,
+    });
+
+    // Return if the user cancels
+    if (result.canceled) return;
+
+    const selectedImage = result.assets[0];
+
+    // Reset previous results
+    setLoading(true);
+    setError(null);
+    setDetections([]);
+    setSaved(false);
+
+    // Convert selected image to JPEG
+    const image = await ImageManipulator.manipulateAsync(
+      selectedImage.uri,
+      [],
+      {
+        compress: 0.9,
+        format: ImageManipulator.SaveFormat.JPEG,
+      }
+    );
+
+
+    // Display the selected image
+    setPhotoUri(image.uri);
+
+    // Run YOLO on the selected image
+    const results = await detectObjects(image.uri);
+    setDetections(results);
+
+  } catch (e) {
+    setError(
+      e instanceof Error ? e.message : "Image selection failed."
+    );
+  } finally {
+    setLoading(false);
+  }
+}
+
   // Save identified snake to Gallery
 async function saveCurrentScan() {
-  if (!photoUri || detections.length === 0) {
+  if (!photoUri || detections.length === 0 || saving || saved) {
     return;
   }
+
+  setSaving(true);
 
   // Get the detection with the highest confidence
   const bestDetection = detections.reduce(
@@ -82,8 +141,13 @@ async function saveCurrentScan() {
       photoUri,
       bestDetection.label,
       bestDetection.confidence,
-      null
+      getVenomousStatus(
+        bestDetection.label,
+        bestDetection.confidence
+        )
     );
+
+    setSaved(true);
 
     Alert.alert(
       "Scan Saved",
@@ -94,14 +158,18 @@ async function saveCurrentScan() {
       "Save Failed",
       "Unable to save the scan."
     );
+  }finally {
+    setSaving(false);
   }
 }
 
   // Retake Photo Function
   function retakePhoto() {
+    if (saving) return;
     setPhotoUri(null);
     setDetections([]);
     setError(null);
+    setSaved(false);
   }
 
   // Permission Check (Camera)
@@ -167,15 +235,25 @@ async function saveCurrentScan() {
               <View style={styles.shutterInner} />
             </TouchableOpacity>
 
-            {/* Ghost Button To Center Shutter Button */}
-            <View style={styles.sideButton} />
+            {/* Gallery Button */}
+            <TouchableOpacity
+              style={styles.sideButton}
+              onPress={pickImage}
+              disabled={loading || saving}
+            >
+            <Image
+              source={require('@/assets/images/photolibrary.png')}
+              style={styles.galleryIcon}
+              resizeMode="contain"
+            />
+</TouchableOpacity>
           </>
         ) : (
           // Return Home Button (IN RESULT PAGE)
           <TouchableOpacity
             style={styles.retakeButton}
             onPress={retakePhoto}
-            disabled={loading}
+            disabled={loading || saving}
           >
             <Text style={styles.buttonText}>  Return  </Text>
           </TouchableOpacity>
@@ -183,7 +261,7 @@ async function saveCurrentScan() {
       </View>
       
       {/* Loading Result || Result */}
-      {(loading || detections.length > 0 || error) && (
+      {(loading || photoUri || error) && (
         <View style={styles.resultPanel}>
           {loading ? (
             <>
@@ -208,6 +286,10 @@ async function saveCurrentScan() {
         style={styles.resultText}
       >
         {item.label}: {(item.confidence * 100).toFixed(1)}%
+        {"\n"}
+        {getVenomousStatus(item.label, item.confidence) === true
+          ? "Predicted Venomous"
+          : "Venomous Status Unknown"}
       </Text>
     ))}
 
@@ -215,9 +297,10 @@ async function saveCurrentScan() {
     <TouchableOpacity
       style={styles.saveButton}
       onPress={saveCurrentScan}
+      disabled={saving || saved}
     >
       <Text style={styles.buttonText}>
-        Save Scan
+        {saving ? "Saving..." : saved ? "Saved!" : "Save Scan"}
       </Text>
     </TouchableOpacity>
 
@@ -279,6 +362,11 @@ const styles = StyleSheet.create({
     height: 32,
     transform: [{ rotate: '45deg' }],
     tintColor: "#ffffffc1"
+  },
+  galleryIcon: {
+  width: 32,
+  height: 32,
+  tintColor: "#ffffffc1",
   },
   retakeButton: {
     backgroundColor: "#1f1f1f",
