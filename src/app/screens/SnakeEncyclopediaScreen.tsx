@@ -11,11 +11,10 @@ import {
   View,
 } from 'react-native';
 
-// Adjust path if your screen is nested in a subfolder (e.g., '../data/snakeData.json')
+// encyclopedia data .json
 import snakeData from '../../../data/snakeData.json';
 
-// Map your JSON imageKeys to local offline image files
-// Adjust './assets/snakes/...' if this screen lives inside a subfolder
+// Images for snakes
 const snakeImages = {
   timberRat: require('../../../assets/snakes/timberRat.jpg'),
   easternRat: require('../../../assets/snakes/easternRat.jpg'),
@@ -23,13 +22,19 @@ const snakeImages = {
   cottonmouth: require('../../../assets/snakes/cottonmouth.jpg'),
   pigmyRat: require('../../../assets/snakes/pigmyRat.jpg'),
   coral: require('../../../assets/snakes/coral.jpg'),
+  mid: require('../../../assets/snakes/mid.jpg'),
+  king: require('../../../assets/snakes/king.jpg'),
+  corn: require('../../../assets/snakes/corn.jpg'),
+  plain: require('../../../assets/snakes/plain.jpg'),
+  hog: require('../../../assets/snakes/hog.jpg'),
+  milk: require('../../../assets/snakes/milk.jpg'),
 };
 
 export default function SnakeEncyclopediaScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSnake, setSelectedSnake] = useState(null);
 
-  // Filter by common name, scientific name, family, or venom status
+  // Search Filter by attributes
   const filteredSnakes = snakeData.filter((snake) => {
     const query = searchQuery.toLowerCase().trim();
     if (!query) return true;
@@ -38,7 +43,7 @@ export default function SnakeEncyclopediaScreen() {
     return (
       snake.commonName.toLowerCase().includes(query) ||
       snake.scientificName.toLowerCase().includes(query) ||
-      snake.family.toLowerCase().includes(query) ||
+      snake.conservationStatus.toLowerCase().includes(query) ||
       venomText.includes(query)
     );
   });
@@ -64,7 +69,7 @@ export default function SnakeEncyclopediaScreen() {
       onPress={() => setSelectedSnake(item)}
       activeOpacity={0.7}
     >
-      {/* Offline Thumbnail Image */}
+      {/* Thumbnails */}
       {item.imageKey && snakeImages[item.imageKey] && (
         <Image
           source={snakeImages[item.imageKey]}
@@ -73,10 +78,10 @@ export default function SnakeEncyclopediaScreen() {
         />
       )}
 
-      {/* Text Content Container */}
+      {/* Text Container */}
       <View style={styles.cardBody}>
         <View style={styles.badgeRow}>
-          <Text style={styles.familyText}>{item.family}</Text>
+          <Text style={styles.statusText}>{item.conservationStatus}</Text>
           {renderVenomBadge(item.venomous)}
         </View>
 
@@ -104,7 +109,7 @@ export default function SnakeEncyclopediaScreen() {
         />
       </View>
 
-      {/* Snake Listings */}
+      {/* Snake list */}
       <FlatList
         data={filteredSnakes}
         keyExtractor={(item) => item.id}
@@ -115,7 +120,7 @@ export default function SnakeEncyclopediaScreen() {
         }
       />
 
-      {/* Full Species Detail Modal */}
+      {/* Full species details */}
       <Modal
         visible={selectedSnake !== null}
         animationType="slide"
@@ -131,7 +136,7 @@ export default function SnakeEncyclopediaScreen() {
             </View>
 
             <ScrollView contentContainerStyle={styles.modalContent}>
-              {/* Offline Full-Width Detail Photo */}
+              {/* Full Photo */}
               {selectedSnake.imageKey && snakeImages[selectedSnake.imageKey] && (
                 <Image
                   source={snakeImages[selectedSnake.imageKey]}
@@ -141,8 +146,8 @@ export default function SnakeEncyclopediaScreen() {
               )}
 
               <View style={styles.badgeRow}>
-                <Text style={styles.familyText}>
-                  Family: {selectedSnake.family}
+                <Text style={styles.statusText}>
+                  Status: {selectedSnake.conservationStatus}
                 </Text>
                 {renderVenomBadge(selectedSnake.venomous)}
               </View>
@@ -220,7 +225,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 6,
   },
-  familyText: {
+  statusText: {
     fontSize: 11,
     fontWeight: '700',
     color: '#6B7280',

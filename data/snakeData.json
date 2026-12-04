@@ -2,8 +2,8 @@
   {
     "id": "1",
     "commonName": "Eastern Diamondback Rattlesnake",
-    "scientificName": "Crotalus adamanteus",
-    "family": "Viperidae",
+    "scientificName": "HIGHEST CONSERVATION CONCERN",
+    "conservationStatus": "Viperidae",
     "venomous": true,
     "imageKey": "easternRat",
     "summary": "Uncommon to rare and possibly threatened. Alabama's largest venomous snake. Infrequently encountered where formerly common, and now absent from many areas of historic occurence.",
@@ -13,7 +13,7 @@
     "id": "2",
     "commonName": "Cottonmouth",
     "scientificName": "Agkistrodon piscivorus",
-    "family": "Viperidae",
+    "conservationStatus": "LOWEST CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "cottonmouth",
     "summary": "Common statewide. Occurs in most aquatic habitats, but reaches greatest abundance in Coastal Plain swamps. The only venomous aquatic snake in North America.",
@@ -23,17 +23,17 @@
     "id": "3",
     "commonName": "Copperhead",
     "scientificName": "Agkistrodon contortrix",
-    "family": "Viperidae",
+    "conservationStatus": "LOWEST CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "copperhead",
-    "summary": "Common statewide. Most frequently encountered venomous snake in Alabama. Lowest Conservation Concern.",
+    "summary": "Common statewide. Most frequently encountered venomous snake in Alabama.",
     "details": "Two of the five subspecies of copperhead snakes are found in Alabama. The northern copperhead (A. c. mokeson) and the southern copperhead (A .c. contortrix) are both stout-bodied snakes. The head is noticeably wider than the neck. The top of their head is a copper color, hence the name copperhead. Dark “hourglass cross bands” are common to both species. The body may be colored from a light brown to tan or pinkish in the southern copperhead. The northern copperhead usually has a darker and more reddish brown body color. Both belong to a group of snakes commonly called “pit vipers”. They get this name because of a pit, or tiny hole, located between the eye and nostril. These pits are heat seeking sensors that help the snake locate warm-blooded prey. Copperheads have elliptical pupils. Pit vipers have a set of well developed fangs capable of injecting venom. \n\nThe northern copperhead is found from the Alabama-Tennessee boundary southward to the Tennessee River. It may be found in extreme northeastern Alabama below the Tennessee River. The southern copperhead is found along the Lower Coastal Plain. There is a broad zone of intergradation between the two subspecies. \n\nCopperheads are found in greatest numbers in forested areas that have numerous rocky bluffs and ravines. Along the Coastal Plain, the preferred habitat seems to be floodplains, swamp edges, and hilly terrain dominated by hardwoods. Copperheads can also be found along streams, hedge rows, and areas overgrown with kudzu. Abandoned farms and houses provide ideal habitat for copperheads throughout their range. \n\nCopperheads are not known as being an aggressive snake. They seldom strike unless stepped on or handled. Copperhead venom attacks the muscle and blood systems. Of all known venomous snakes in the United States, copperheads have the least toxic venom. Bites are painful but rarely fatal."
   },
   {
     "id": "4",
     "commonName": "Timber Rattlesnake",
     "scientificName": "Crotalus horridus",
-    "family": "Viperidae",
+    "conservationStatus": "LOWEST CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "timberRat",
     "summary": "Fairly common to uncommon statewide, except for extreme southern Alabama. Declining or absent from many formerly inhabited areas because of direct persecution, habitat fragmentation, and gradual loss of deciduous and mixed forest types, but still apparently secure in some areas.",
@@ -43,7 +43,7 @@
     "id": "5",
     "commonName": "Pigmy Rattlesnake",
     "scientificName": "Sistrurus miliarius",
-    "family": "Viperidae",
+    "conservationStatus": "MODERATE CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "pigmyRat",
     "summary": "Uncommon to rare. Statewide in distribution, but rarely encountered in recent years except in extreme southern Alabama. Believed to be declining.",
@@ -53,11 +53,71 @@
     "id": "6",
     "commonName": "Eastern Coral Snake",
     "scientificName": "Micrurus fulvius",
-    "family": "Elapidae",
+    "conservationStatus": "HIGHEST CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "coral",
     "summary": "Rare and possibly threatened. Few recent observations may indicate that this secretive species has declined in Alabama.",
-    "details": "A medium-sized (max. length approx. 109 cm [43 in.]), slender snake with a short, blunt head only slightly wider than neck. Upper jaw has a pair of immovable, grooved, erect fangs near front. Scales smooth, in 15 rows near mid-body, and anal plate divided. Top of head and snout black and occiput has a broad yellow band. Body pattern consists of alternating, complete, transverse rings of red, yellow, and black (with red and yellow rings touching) that continue completely around venter (Wright and Wright 1957). Red bands may contain black pigment that coalesces into dark spots dorsally and ventrally. Aberrant color patterns encountered regularly. \n\nEast of the Mississippi River, extending from southeastern North Carolina southward through parts of South Carolina and Georgia, all of Florida and westward through southern parts of Alabama and Mississippi, into the southeastern extreme of Louisiana (Roze and Tilger 1983). In Alabama, formerly considered “common” along the lower Coastal Plain and infrequent in the Red Hills. Northern limits of distribution in Alabama not clearly determined. Principally occuring in Coastal Plain from Buhrstone/Lime Hills southward, but also known from disjunct localities in southern Ridge and Valley (Bibb and St. Clair Counties) and Piedmont (Coosa County). \n\nA variety in the Southern Pine Plains and Hills ecoregion. Prefers a variety of habitats that are dry, open, or brushy areas with loose, friable soils ranging from hardwood forests to pine flatwoods. Apparently spends much time buried in soil, leaf litter, logs, or stumps. Like many other reptiles of the Coastal Plain, also may frequent gopher tortoise burrows when available. Primarily diurnal, being most active above ground during early morning and late afternoon and evening (Mount 1975). \n\n Two more common and similarly patterned nonvenomous snakes, scarlet kingsnakes, and scarlet snakes, are frequently mistaken for eastern coral snakes. HIGHEST CONSERVATION CONCERN."
+    "details": "A medium-sized (max. length approx. 109 cm [43 in.]), slender snake with a short, blunt head only slightly wider than neck. Upper jaw has a pair of immovable, grooved, erect fangs near front. Scales smooth, in 15 rows near mid-body, and anal plate divided. Top of head and snout black and occiput has a broad yellow band. Body pattern consists of alternating, complete, transverse rings of red, yellow, and black (with red and yellow rings touching) that continue completely around venter (Wright and Wright 1957). Red bands may contain black pigment that coalesces into dark spots dorsally and ventrally. Aberrant color patterns encountered regularly. \n\nEast of the Mississippi River, extending from southeastern North Carolina southward through parts of South Carolina and Georgia, all of Florida and westward through southern parts of Alabama and Mississippi, into the southeastern extreme of Louisiana (Roze and Tilger 1983). In Alabama, formerly considered “common” along the lower Coastal Plain and infrequent in the Red Hills. Northern limits of distribution in Alabama not clearly determined. Principally occuring in Coastal Plain from Buhrstone/Lime Hills southward, but also known from disjunct localities in southern Ridge and Valley (Bibb and St. Clair Counties) and Piedmont (Coosa County). \n\nA variety in the Southern Pine Plains and Hills ecoregion. Prefers a variety of habitats that are dry, open, or brushy areas with loose, friable soils ranging from hardwood forests to pine flatwoods. Apparently spends much time buried in soil, leaf litter, logs, or stumps. Like many other reptiles of the Coastal Plain, also may frequent gopher tortoise burrows when available. Primarily diurnal, being most active above ground during early morning and late afternoon and evening (Mount 1975). \n\n Two more common and similarly patterned nonvenomous snakes, scarlet kingsnakes, and scarlet snakes, are frequently mistaken for eastern coral snakes."
+  },
+  {
+    "id": "7",
+    "commonName": "Scarlet King Snake",
+    "scientificName": "Lampropeltis elapsoides",
+    "conservationStatus": "LOW CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "king",
+    "summary": "Uncommon to fairly common. Presumed statewide in distribution, but many areas lack records. Secretive and rarely seen except in spring.",
+    "details": "The scarlet kingsnake is a non venomous small snake rarely reaching lengths of more than two feet. Its vibrant colors of red black and yellow make it one of the most beautiful snakes found in Alabama. Because of its secretive nature and moving mainly at night, they are rarely encountered. The average size of an adult snake is 14 to 20 inches. Adults have red, black and yellow rings that encircle the entire body. Both the yellow and red rings are surrounded by black rings so the red and yellow rings never touch. It has a red nose, smooth scales, and round pupils. Juvenile snakes look like adults in coloration except for the yellow rings being lighter, appearing white. \n\nScarlet kingsnakes can be found in the coastal regions of the southeastern United States, from southern New Jersey to eastern Louisiana, including the entire state of Florida. In Alabama they are found in the piney woods and sandhill regions of the lower coastal plain. \n\nThe scarlet kingsnake is found in pinelands and hardwood hammocks. It is a terrestrial burrower but can climb very well. It is often found under rocks and bark of dead trees, and in rotting logs. It has also been found in suburban areas that have encroached on their former habitat. \n\nScarlet kingsnakes feed on small lizards, rodents, and other small snakes. They do most of their hunting at night, dawn, or dusk, but can be active during the day. \n\nScarlet kingsnakes breed from March to June and typically lay eggs underground or in rotten logs from May thru August. Clutch size may range from two to nine. The babies emerge about two months after the eggs are laid, and look like a miniature version of the adult. The scarlet kingsnake is often mistaken for the venomous coral snake (Micrurus fulvius) or the non-venomous scarlet snake (Cemophora cocinnea ). It can be distinguished from the coral snake by a famous rhyme: “ Red on yellow - kill a fellow. Red on black - friend of Jack”. This refers to the order of the colored rings that occur on the snakes. Do not touch a snake if you are in doubt of its identity. "
+  },
+  {
+    "id": "8",
+    "commonName": "Red Milk Snake",
+    "scientificName": "Lampropeltis triangulum",
+    "conservationStatus": "MODERATE CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "milk",
+    "summary": "Uncommon to infrequently encountered in northwestern portion of Appalachian Plateau. A secretive snake usually found in, and under, rotting logs, and occasionally seen on roads at night. Intergrades eastward with eastern milk snake.",
+    "details": "The red milk snake (Lampropeltis triangulum syspila) is a medium sized snake that may reach a length close to 40 inches. The dorsal surface of the snake is characterized by black-bordered red saddles with alternating smaller blotches of the same color located laterally. The intervals between the saddles are white, cream, yellowish, or gray in color. The belly is white with large rectangular markings arranged irregularly or in a checkerboard fashion. The head has various markings of red bordered by black on top. The first saddle marking on the body is not connected to the head pattern. Three subspecies of Lampropeltis triangulum occur in Alabama, L. triangulum elapsoides (scarlet kingsnake), L. triangulum triangulum (eastern milk snake), and L. triangulum syspila (red milk snake). \n\nThe range of L. triangulum syspila extends from northwest Alabama west and north into Oklahoma, Indiana, Illinois, Iowa, and South Dakota. In Alabama, L. triangulum syspila has been documented within the Bankhead National Forest in Lawrence and Winston counties in the extreme northwestern region of the state. Intergrades between L. triangulum syspila and L. triangulum triangulum have been found in Dekalb and Jackson counties in northeastern Alabama. \n\nRed milk snakes are usually associated with dry, open woodlands and woodland edges. They seek shelter in rock outcrops and under logs. \n\nFood items consist primarily of small rodents, birds, lizards, and snakes. \n\nInformation on L. triangulum syspila in Alabama is limited. This species is secretive and seldom encountered. It mates in the spring and deposits an average clutch of seven or eight elliptical-shaped eggs in rotting logs. The incubation period is six to nine weeks. Young range from approximately 5 to 11 inches in length."
+  },
+  {
+    "id": "9",
+    "commonName": "Midland Water Snake",
+    "scientificName": "Nerodia sipedon pleuralis",
+    "conservationStatus": "LOWEST CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "mid",
+    "summary": "Common statewide, except southernmost portions of Coastal Plain. The most frequently encountered water snake in the northern two-thirds of Alabama.",
+    "details": "Anteriorly, it has a pattern of dark crossbands on a light ground color. Posteriorly, the crossbands are replaced by three rows of alternating squarish blotches. The light spaces between the crossbands or blotches are wider than the dark markings. On the belly, the crescent-shaped markings on the ventrals tend to form two stripe-like series. The maximum recorded total length for this subspecies is 131 cm (51.5 inches). However, most adults are 56-102 cm (22-40 inches) in total length. \n\nThis snake lives in wet habitats such as marshes, ponds, streams, and swales. In the Southern United States, it follows river valleys to the Gulf Coast. \n\nNerodia sipedon pleuralis has a diet that is similar to other species of water snakes. Juvenile and small adults consume a variety of prey such as fishes, frogs, and salamanders. Adults consume primarily fishes."
+  },
+  {
+    "id": "10",
+    "commonName": "Plain-bellied Water Snake",
+    "scientificName": "Nerodia erythrogaster",
+    "conservationStatus": "LOWEST CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "plain",
+    "summary": "Common statewide.",
+    "details": "Plainbelly water snakes (Nerodia erythrogaster) are relatively large, thick bodied, harmless, semi-aquatic snakes. They often can be seen sunning on logs or overhanging branches from which they drop into the water when alarmed. These snakes often are confused with the venomous cottonmouth water moccasin (Agkistrodon piscivorous) and are killed needlessly. They will, however, bite hard and repeatedly when cornered or captured. \n\nThere are five subspecies of plainbelly water snakes in North America. Two of these are found in Alabama. Yellowbelly water snakes (Nerodia erythrogaster flavigaster)are usually 30-40 inches long, but can reach lengths of up to five feet. Their coloration is greenish gray on top and plain yellow underneath. Their scales are keeled. Hatchling snakes have distinct color patterns which fade with age. \n\nRedbelly water snakes (Nerodia erythrogaster erythrogaster)are roughly the same size as their yellow bellied relatives (30-40 inches in length) with a 62 inch long individual having been recorded. Their coloration is brown on top with a plain red or orange-red belly. Their scales are keeled. Hatchlings are strongly patterned with a pinkish background color.   Again, juvenile color patterns gradually fade with age. \n\nPlainbelly water snakes can be found from New Mexico and northern Mexico to Michigan and from Maryland to Florida. In Alabama, N. e. erythrogaster is confined to the extreme southeastern counties while N. e. flavigaster is found throughout most of the remainder of the state. \n\nPlainbelly water snakes can be found in a variety of aquatic habitats, but are most common in larger, more permanent bodies of water such as rivers, swamps, marshes, and ponds. During hot, humid weather, they will, however, wander considerable distances away from water. \n\nAdept swimmers and divers, plainbelly water snakes obtain most of their food from the water. Their diet includes fish, crayfish, salamanders, and frogs. \n\n Like other North American water snakes and garter snakes, plainbelly water snakes bear live young. They breed from April to June and 5-30 young are born from August to October. "
+  },
+  {
+    "id": "11",
+    "commonName": "Eastern Hognose Snake",
+    "scientificName": "Heterodon platirhinos",
+    "conservationStatus": "MODERATE CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "hog",
+    "summary": "Statewide in distribution.",
+    "details": "Eastern hognose snakes are called “hognose” because of their upturned snout and broad head. Coloration varies from almost uniformly black, to brown, to olive, or grey; or they may have irregular patterns of dark blotches down the back, alternating with dark spots on each side. Their background coloration is sometimes mottled with many colors including yellow, brown, gray, olive, orange, or red. The underside of their tail is usually a lighter color than the rest of their belly. They are thick bodied snakes that may reach 46 inches in length, but usually are 20-30 inches long. Females have a fine tapered tail, while males have a slight bulge near the cloacae from which the tail tapers off drastically. Their scales are keeled. Young hognose snakes are yellow to tan with light grayish-brown blotches, and their bellies are a dark slate color. \n\nHognose snakes can be found in the eastern half of the United States from southern Florida north to central New England, the Great Lakes Region, and some regions of southern Canada. They may be found throughout Alabama, but are more common in woodlands with sandy soil, fields, farmland, and coastal areas. \n\nThe hognose snake diet, in most areas, is almost exclusively made up of toads.  Occasionally, they consume salamanders, small mammals, birds, and a variety of invertebrates. They seem to be immune to the poisons produced by toads, and are equipped with large fangs, in the back of their mouth which are used to puncture inflated toads so they can be swallowed more easily. \n\nHognose snakes exhibit a most unusual bluffing behavior when threatened. This bluffing behavior usually begins with the snake inflating its head and coiling. It will hiss loudly and strike with its mouth closed. If this display fails to scare a potential predator away, the hognose snake will play dead by rolling over on its back with its mouth open and its tongue hanging out. It also may release a foul smell. If a snake which is “playing dead” is rolled over onto its belly, it will immediately roll back over onto its back and continue to play dead. If it continues to be molested, it will regurgitate its stomach contents (usually partially digested toads) and writhe around in them. Few predators will then continue to consider it a potential meal because of the toxins produced by the toads. It will stay in this position until it feels safe, then, after having a look around, it will move away. Hognose snakes are active by day, and often are seen crossing roads during the spring and fall. They become sexually mature at about two years of age. In the spring, females lay 15-25 eggs in a depression formed in sandy soils under rocks or logs. The eggs incubate for approximately 1-2 months. \n\nHognose snakes are common in Alabama and are not protected by state or federal regulations. They can, however, be confused with southern hognose snakes, Heterodon simus. Southern hognose snakes are a rare species in Alabama which is protected by state nongame regulation 220-2-.92."
+  },
+  {
+    "id": "12",
+    "commonName": "Red Cornsnake",
+    "scientificName": "Pantherophis guttatus",
+    "conservationStatus": "MODERATE CONSERVATION CONCERN",
+    "venomous": false,
+    "imageKey": "corn",
+    "summary": "Uncommon to locally fairly common statewide. While still fairly common in northern Alabama, Coastal Plain populations have declined precipitously.",
+    "details": " A medium-sized to rather large snake attaining a maximum length of about 72 inches.  Corn snakes have black-bordered red or dark orange blotches that run down the middle of the back, on a reddish orange or brownish orange background color.  Two alternating rows of smaller blotches run along each side, extending into the belly scales.  Belly is white and conspicuously marked with large boxlike black splotches becoming stripes under the tail.  The top of the head usually has two convergent stripes that form a “spear-point” directed anteriorly. Geographic variation in color is pronounced in Alabama Corn Snakes.  Individuals from the Lower Coastal Plain have vivid orange and red markings while those from the northernmost provinces are darker and less vividly marked.  Variations between the two areas appear to be gradual.  Corn snakes are one of the most colorful snakes in our range.  The name Corn Snake probably originated from the similarity of the belly marking to the checkered patterns of kernels on Indian corn. \n\nStatewide - Uncommon to locally fairly common throughout.  Coastal Plain populations have declined sharply. \n\nFound in wooded groves, rocky hillsides, meadowlands, around springs, woodlots, barnyards and abandoned houses.  Occurs in greatest abundance around abandoned farms and other places where small rodents are likely to thrive.  Somewhat arboreal, but less so than related rat snakes.  Corn snakes nest in loose soil or organic debris and are commonly found under fallen logs. \n\nAdults mainly feed on mice, but will also eat birds, eggs, insects, rats, bats and other small mammals.  Juveniles feed mainly on lizards and small frogs. \n\nPrimarily nocturnal, but often active at dawn and early evening.  Corn snakes mate from March to May and lay 3 to 21 eggs from May to July.  Average clutch size is ten and the eggs hatch in about 8 to 10 weeks.  Hatchlings are 10 to 15 inches long and mature in 18 to 36 months.  Life span is 21 to 22 years in captivity."
   }
 ]
 
