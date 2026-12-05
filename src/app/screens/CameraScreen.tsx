@@ -1,9 +1,12 @@
 
 // Imports
 import { CameraView, useCameraPermissions } from "expo-camera";
+import * as ImageManipulator from "expo-image-manipulator";
+import * as ImagePicker from "expo-image-picker";
 import { useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Image,
   StyleSheet,
   Text,
@@ -16,6 +19,31 @@ import {
   type Detection,
 } from "../../utils/yolo";
 
+import { ScanManager } from "../../utils/ScanManager";
+import snakeData from '../../../data/snakeData.json';
+
+// Snake Data Type
+type Snake = {
+  id: string;
+  commonName: string;
+  scientificName: string;
+  conservationStatus: string;
+  venomous: boolean;
+  imageKey: string;
+};
+
+// Snake classification to JSON Snake Data
+function getSnakeData(label: string): Snake | undefined {
+  const normalizedLabel = label
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .trim();
+
+  return (snakeData as Snake[]).find(
+    (snake) =>
+      snake.scientificName.toLowerCase() === normalizedLabel
+  );
+}
 
 // Default Function
 export default function CameraScreen() {
@@ -60,6 +88,85 @@ export default function CameraScreen() {
     }
   }
 
+  // Select an image from the phone's gallery
+  async function pickImage() {
+    if (loading) return;
+
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: false,
+        quality: 0.9,
+        allowsMultipleSelection: false,
+      });
+
+      // Return if the user cancels
+      if (result.canceled) return;
+
+      setLoading(true);
+      setError(null);
+      setDetections([]);
+
+      // Convert selected image to JPEG
+      const image = await ImageManipulator.manipulateAsync(
+        result.assets[0].uri,
+        [],
+        {
+          compress: 0.9,
+          format: ImageManipulator.SaveFormat.JPEG,
+        }
+      );
+
+      // Display the selected image
+      setPhotoUri(image.uri);
+
+      // Run YOLO on the selected image
+      const results = await detectObjects(image.uri);
+      setDetections(results);
+
+    } catch (e) {
+      setError(
+        e instanceof Error ? e.message : "Image selection failed."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Save identified object to Gallery
+  async function saveCurrentScan() {
+    if (!photoUri || detections.length === 0) {
+      return;
+    }
+
+    // Get the detection with the highest confidence
+    const bestDetection = detections.reduce(
+      (best, current) =>
+        current.confidence > best.confidence
+          ? current
+          : best
+    );
+
+    try {
+      await ScanManager.saveScan(
+        photoUri,
+        bestDetection.label,
+        bestDetection.confidence,
+        null
+      );
+
+      Alert.alert(
+        "Scan Saved",
+        "The scan has been saved to your Gallery."
+      );
+    } catch (error) {
+      Alert.alert(
+        "Save Failed",
+        "Unable to save the scan."
+      );
+    }
+  }
+
   // Retake Photo Function
   function retakePhoto() {
     setPhotoUri(null);
@@ -84,7 +191,7 @@ export default function CameraScreen() {
     );
   }
 
-  // (Camera View || Result View) & (Controls)
+  // Camera View || Result View & Controls
   return (
     <View style={styles.container}>
       {photoUri ? (
@@ -100,11 +207,12 @@ export default function CameraScreen() {
           facing={facing}
         />
       )}
+
       {/* Controls */}
       <View style={styles.controls}>
         {!photoUri ? (
           <>
-           {/* Flip Camera Button */}
+            {/* Flip Camera Button */}
             <TouchableOpacity
               style={styles.sideButton}
               disabled={loading}
@@ -130,8 +238,18 @@ export default function CameraScreen() {
               <View style={styles.shutterInner} />
             </TouchableOpacity>
 
-            {/* Ghost Button To Center Shutter Button */}
-            <View style={styles.sideButton} />
+            {/* Gallery Button */}
+            <TouchableOpacity
+              style={styles.sideButton}
+              onPress={pickImage}
+              disabled={loading}
+            >
+              <Image
+                source={require('@/assets/images/imageicon2.png')}
+                style={styles.galleryIcon}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
           </>
         ) : (
           // Return Home Button (IN RESULT PAGE)
@@ -140,11 +258,11 @@ export default function CameraScreen() {
             onPress={retakePhoto}
             disabled={loading}
           >
-            <Text style={styles.buttonText}>  Return  </Text>
+            <Text style={styles.buttonText}>Return</Text>
           </TouchableOpacity>
         )}
       </View>
-      
+
       {/* Loading Result || Result */}
       {(loading || detections.length > 0 || error) && (
         <View style={styles.resultPanel}>
@@ -163,16 +281,78 @@ export default function CameraScreen() {
             </Text>
           ) : (
             <>
-              <Text style={styles.heading}>Detection results</Text>
-
-              {detections.slice(0, 5).map((item, index) => (
-                <Text
-                  key={`${item.classId}-${index}`}
-                  style={styles.resultText}
-                >
-                  {item.label}: {(item.confidence * 100).toFixed(1)}%
+              {/* Detection Results Heading */}
+              <View style={styles.headingRow}>
+                <Text style={styles.heading}>
+                  Detection Results:
                 </Text>
-              ))}
+              </View>
+
+              {/* Detection Information */}
+              {detections.slice(0, 5).map((item, index) => {
+                const snake = getSnakeData(item.label);
+
+                return (
+                  <View
+                    key={`${item.classId}-${index}`}
+                    style={styles.snakeResult}
+                  >
+                    {/* Common Name and Venom Status */}
+                    <View style={styles.snakeNameRow}>
+                      <Text style={styles.snakeName}>
+                        {snake?.commonName ??
+                          item.label.replace(/_/g, " ")}
+                      </Text>
+
+                      <Text
+                        style={[
+                          styles.venomStatus,
+                          {
+                            color: snake
+                              ? snake.venomous
+                                ? "#ff8a8a"
+                                : "#8affaa"
+                              : "#cccccc",
+                            borderColor: snake
+                              ? snake.venomous
+                                ? "#ff8a8a"
+                                : "#8affa9"
+                              : "#cccccc",
+                          },
+                        ]}
+                      >
+                        {snake
+                          ? snake.venomous
+                            ? "Venomous"
+                            : "Non-venomous"
+                          : "Unknown"}
+                      </Text>
+                    </View>
+
+                    {/* Scientific Name */}
+                    {snake && (
+                      <Text style={styles.scientificName}>
+                        {snake.scientificName}
+                      </Text>
+                    )}
+
+                    {/* Confidence Score */}
+                    <Text style={styles.confidenceText}>
+                      Confidence: {(item.confidence * 100).toFixed(1)}%
+                    </Text>
+                  </View>
+                );
+              })}
+
+              {/* Save Scan Button */}
+              <TouchableOpacity
+                style={styles.saveButton}
+                onPress={saveCurrentScan}
+              >
+                <Text style={styles.buttonText}>
+                  Save Scan
+                </Text>
+              </TouchableOpacity>
             </>
           )}
         </View>
@@ -196,7 +376,7 @@ const styles = StyleSheet.create({
   },
   controls: {
     position: "absolute",
-    bottom: 24,
+    bottom: 4,
     width: "100%",
     flexDirection: "row",
     alignItems: "center",
@@ -230,7 +410,12 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     transform: [{ rotate: '45deg' }],
-    tintColor: "#ffffffc1"
+    tintColor: "#ffffffc1",
+  },
+  galleryIcon: {
+    width: 32,
+    height: 32,
+    tintColor: "#ffffffc1",
   },
   retakeButton: {
     backgroundColor: "#1f1f1f",
@@ -244,10 +429,15 @@ const styles = StyleSheet.create({
     top: 55,
     left: 16,
     right: 16,
-    backgroundColor: "rgba(0, 0, 0, 0.75)",
+    backgroundColor: "rgb(0, 0, 0)",
     borderRadius: 8,
     padding: 16,
     gap: 8,
+  },
+  headingRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   heading: {
     color: "white",
@@ -265,5 +455,53 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fbfcfc",
     fontSize: 18,
+  },
+  saveButton: {
+    backgroundColor: "#1a1a1a",
+    borderRadius: 8,
+    padding: 11,
+    alignItems: "center",
+    marginTop: 2,
+  },
+  snakeResult: {
+    marginTop: 8,
+    marginBottom: 4,
+    paddingBottom: 4,
+    width: "100%",
+  },
+  snakeNameRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    width: "100%",
+    flexWrap: "nowrap",
+    gap: 8,
+  },
+  snakeName: {
+    color: "white",
+    fontSize: 20,
+    fontWeight: "bold",
+    flex: 1,
+    flexShrink: 1,
+  },
+  venomStatus: {
+    fontSize: 12,
+    fontWeight: "bold",
+    borderWidth: 1,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    flexShrink: 0,
+  },
+  scientificName: {
+    color: "#cccccc",
+    fontSize: 15,
+    fontStyle: "italic",
+    marginTop: 3,
+  },
+  confidenceText: {
+    color: "white",
+    fontSize: 15,
+    marginTop: 5,
   },
 });

@@ -11,7 +11,13 @@ const LABELS = [
   "Agkistrodon_contortrix",
   "Crotalus_Horridus",
   "Crotalus_adamanteus",
+  "Heterodon_platirhinos",
+  "Lampropeltis_elapsoides",
+  "Lampropeltis_triangulum",
   "Micrurus_Fulvius",
+  "Nerodia_erythrogaster",
+  "Nerodia_sipedon",
+  "Pantherophis_guttatus",
   "Sistrurus_Miliarius",
 ];
 
@@ -185,6 +191,6 @@ export async function detectObjects(
   // Sort Detections by Confidence
   detections.sort((a, b) => b.confidence - a.confidence);
 
-  // Return Detections
-  return detections;
+  // Return Highest Confidence Detection
+  return detections.length > 0 ? [detections[0]] : [];
 }

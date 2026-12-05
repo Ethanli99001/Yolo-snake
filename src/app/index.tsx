@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderTopWidth: 1,
     borderTopColor: '#fbfbfb',
+    marginBottom: 4
   },
   navText: {
     color: 'white',

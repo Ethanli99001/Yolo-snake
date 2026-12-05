@@ -2,8 +2,8 @@
   {
     "id": "1",
     "commonName": "Eastern Diamondback Rattlesnake",
-    "scientificName": "HIGHEST CONSERVATION CONCERN",
-    "conservationStatus": "Viperidae",
+    "scientificName": "Crotalus adamanteus",
+    "conservationStatus": "HIGHEST CONSERVATION CONCERN",
     "venomous": true,
     "imageKey": "easternRat",
     "summary": "Uncommon to rare and possibly threatened. Alabama's largest venomous snake. Infrequently encountered where formerly common, and now absent from many areas of historic occurence.",

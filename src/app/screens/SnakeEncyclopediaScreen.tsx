@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   FlatList,
@@ -9,6 +10,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Image,
 } from 'react-native';
 
 // encyclopedia data .json
@@ -39,7 +41,10 @@ export default function SnakeEncyclopediaScreen() {
     const query = searchQuery.toLowerCase().trim();
     if (!query) return true;
 
-    const venomText = snake.venomous ? 'venomous' : 'non-venomous harmless';
+    const venomText = snake.venomous
+      ? 'venomous'
+      : 'non-venomous harmless';
+
     return (
       snake.commonName.toLowerCase().includes(query) ||
       snake.scientificName.toLowerCase().includes(query) ||
@@ -56,9 +61,12 @@ export default function SnakeEncyclopediaScreen() {
         </View>
       );
     }
+
     return (
       <View style={styles.nonVenomBadge}>
-        <Text style={styles.nonVenomBadgeText}>NON-VENOMOUS</Text>
+        <Text style={styles.nonVenomBadgeText}>
+          NON-VENOMOUS
+        </Text>
       </View>
     );
   };
@@ -80,13 +88,22 @@ export default function SnakeEncyclopediaScreen() {
 
       {/* Text Container */}
       <View style={styles.cardBody}>
-        <View style={styles.badgeRow}>
-          <Text style={styles.statusText}>{item.conservationStatus}</Text>
+        <View style={styles.badgeContainer}>
+          <Text style={styles.statusText}>
+            {item.conservationStatus}
+          </Text>
+
           {renderVenomBadge(item.venomous)}
         </View>
 
-        <Text style={styles.cardTitle}>{item.commonName}</Text>
-        <Text style={styles.scientificName}>{item.scientificName}</Text>
+        <Text style={styles.cardTitle}>
+          {item.commonName}
+        </Text>
+
+        <Text style={styles.scientificName}>
+          {item.scientificName}
+        </Text>
+
         <Text style={styles.cardSummary} numberOfLines={2}>
           {item.summary}
         </Text>
@@ -98,7 +115,10 @@ export default function SnakeEncyclopediaScreen() {
     <SafeAreaView style={styles.container}>
       {/* Search Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Snake Encyclopedia</Text>
+        <Text style={styles.headerTitle}>
+          Snake Encyclopedia
+        </Text>
+
         <TextInput
           style={styles.searchInput}
           placeholder="Search species, scientific name, or venom..."
@@ -116,7 +136,9 @@ export default function SnakeEncyclopediaScreen() {
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No matching snakes found.</Text>
+          <Text style={styles.emptyText}>
+            No matching snakes found.
+          </Text>
         }
       />
 
@@ -130,36 +152,52 @@ export default function SnakeEncyclopediaScreen() {
         {selectedSnake && (
           <SafeAreaView style={styles.modalContainer}>
             <View style={styles.modalHeader}>
-              <TouchableOpacity onPress={() => setSelectedSnake(null)}>
-                <Text style={styles.closeButton}>Close</Text>
+              <TouchableOpacity
+                onPress={() => setSelectedSnake(null)}
+              >
+                <Text style={styles.closeButton}>
+                  Close
+                </Text>
               </TouchableOpacity>
             </View>
 
             <ScrollView contentContainerStyle={styles.modalContent}>
               {/* Full Photo */}
-              {selectedSnake.imageKey && snakeImages[selectedSnake.imageKey] && (
-                <Image
-                  source={snakeImages[selectedSnake.imageKey]}
-                  style={styles.modalImage}
-                  resizeMode="cover"
-                />
-              )}
+              {selectedSnake.imageKey &&
+                snakeImages[selectedSnake.imageKey] && (
+                  <Image
+                    source={snakeImages[selectedSnake.imageKey]}
+                    style={styles.modalImage}
+                    resizeMode="cover"
+                  />
+                )}
 
-              <View style={styles.badgeRow}>
+              {/* Conservation and Venom Badges */}
+              <View style={styles.badgeContainer}>
                 <Text style={styles.statusText}>
                   Status: {selectedSnake.conservationStatus}
                 </Text>
+
                 {renderVenomBadge(selectedSnake.venomous)}
               </View>
 
-              <Text style={styles.modalTitle}>{selectedSnake.commonName}</Text>
+              <Text style={styles.modalTitle}>
+                {selectedSnake.commonName}
+              </Text>
+
               <Text style={styles.modalScientificName}>
                 {selectedSnake.scientificName}
               </Text>
 
-              <Text style={styles.modalSummary}>{selectedSnake.summary}</Text>
+              <Text style={styles.modalSummary}>
+                {selectedSnake.summary}
+              </Text>
+
               <View style={styles.divider} />
-              <Text style={styles.modalDetails}>{selectedSnake.details}</Text>
+
+              <Text style={styles.modalDetails}>
+                {selectedSnake.details}
+              </Text>
             </ScrollView>
           </SafeAreaView>
         )}
@@ -173,18 +211,22 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F4F6F8',
   },
+
   header: {
     padding: 16,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#E1E4E8',
+    paddingTop: 48,
   },
+
   headerTitle: {
     fontSize: 26,
     fontWeight: 'bold',
     color: '#1A1A1A',
     marginBottom: 12,
   },
+
   searchInput: {
     backgroundColor: '#F0F2F5',
     paddingHorizontal: 14,
@@ -193,9 +235,11 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#1A1A1A',
   },
+
   listContent: {
     padding: 16,
   },
+
   card: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
@@ -208,6 +252,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 2,
   },
+
   cardThumbnail: {
     width: 90,
     height: 90,
@@ -215,87 +260,108 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5E7EB',
     marginRight: 12,
   },
+
   cardBody: {
     flex: 1,
+    minWidth: 0,
     justifyContent: 'center',
   },
-  badgeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+
+  // Updated badge layout
+  badgeContainer: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
     marginBottom: 6,
   },
+
   statusText: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
     color: '#6B7280',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
+
   venomBadge: {
     backgroundColor: '#FCE8D8',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
+    marginTop: 6,
+    alignSelf: 'flex-start',
   },
+
   venomBadgeText: {
     color: '#5C3419',
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
+
   nonVenomBadge: {
     backgroundColor: '#E6F4EA',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
+    marginTop: 6,
+    alignSelf: 'flex-start',
   },
+
   nonVenomBadgeText: {
     color: '#1E6F3D',
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
+
   cardTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#111827',
   },
+
   scientificName: {
     fontSize: 13,
     fontStyle: 'italic',
     color: '#4B5563',
     marginBottom: 4,
   },
+
   cardSummary: {
     fontSize: 13,
     color: '#374151',
     lineHeight: 18,
   },
+
   emptyText: {
     textAlign: 'center',
     color: '#6B7280',
     marginTop: 40,
     fontSize: 16,
   },
+
   modalContainer: {
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
+
   modalHeader: {
     padding: 16,
     alignItems: 'flex-end',
     borderBottomWidth: 1,
     borderBottomColor: '#E5E7EB',
   },
+
   closeButton: {
     fontSize: 16,
     fontWeight: '600',
     color: '#2563EB',
   },
+
   modalContent: {
     padding: 20,
   },
+
   modalImage: {
     width: '100%',
     height: 220,
@@ -303,28 +369,33 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5E7EB',
     marginBottom: 16,
   },
+
   modalTitle: {
     fontSize: 26,
     fontWeight: 'bold',
     color: '#111827',
     marginBottom: 4,
   },
+
   modalScientificName: {
     fontSize: 17,
     fontStyle: 'italic',
     color: '#4B5563',
     marginBottom: 14,
   },
+
   modalSummary: {
     fontSize: 16,
     color: '#374151',
     lineHeight: 23,
   },
+
   divider: {
     height: 1,
     backgroundColor: '#E5E7EB',
     marginVertical: 18,
   },
+
   modalDetails: {
     fontSize: 16,
     color: '#1F2937',
